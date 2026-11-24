@@ -12,7 +12,7 @@ export function parsePattern(text) {
   let anchorLength = 0;
   for (let i = 0; i < tokens.length; i++) {
     const token = tokens[i];
-    if (token === '?' || token === '??') {
+    if (token === '?') {
       length = 0;
     } else {
       if (!/^[a-f\d]{2}$/i.test(token)) throw new Error(`Invalid signature token: ${token}`);

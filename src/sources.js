@@ -31,5 +31,7 @@ export async function fetchSource(source, workdir, options = {}) {
   if (source.type === 'csharp') return { ...source, url, ...await fetchCsharp(source, text, workdir, options) };
   const parsed = parseGamedata(text);
   await atomicWrite(join(workdir, 'upstream', source.id, 'gamedata.json'), text);
+  if (source.id === 'BotAI')
+    for (const entry of parsed.signatures) entry.name = `BotAI.${entry.name}`;
   return { ...source, url, sha256: sha256(text), ...parsed };
 }

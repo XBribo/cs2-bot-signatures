@@ -19,10 +19,9 @@
   },
   {
     "id": "BotAI",
-    "type": "csharp",
     "repo": "ed0ard/CS2-BotAI",
     "branch": "main",
-    "path": "WindowsPatchDefinitions.cs"
+    "path": "gamedata.json"
   },
   {
     "id": "BotState",

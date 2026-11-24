@@ -4,8 +4,6 @@ import { requestText } from './network.js';
 import { parsePattern } from './scan.js';
 
 const FILES = [
-  { plugin: 'BotAI', path: 'WindowsPatchDefinitions.cs', kind: 'patches', platform: 'windows' },
-  { plugin: 'BotAI', path: 'LinuxPatchDefinitions.cs', kind: 'patches', platform: 'linux' },
   { plugin: 'BotState', path: 'BotFovSignatures.cs', kind: 'constants' },
   { plugin: 'BotState', path: 'BotState.Bomb.cs', kind: 'constants' },
   { plugin: 'BotState', path: 'BotState.Flashbang.cs', kind: 'constants' },
@@ -16,14 +14,14 @@ const FILES = [
 ];
 const LITERAL = '@?"([^"\\\\]*)"';
 
-// Handle the known upstream layouts without executing C#.
+// The parser reads known C# layouts without executing them.
 export function parseCsharp(file, text) {
   const code = text.replace(/@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])'|\/\/[^\r\n]*|\/\*[\s\S]*?\*\//g,
     token => token.startsWith('//') || token.startsWith('/*') ? ' ' : token);
   const rows = [];
-  const add = (name, platform, pattern, patch) => {
+  const add = (name, platform, pattern) => {
     parsePattern(pattern);
-    rows.push({ name: `${file.plugin}.${name}`, platform, pattern: pattern.trim().replace(/\s+/g, ' '), ...(patch && { patch }) });
+    rows.push({ name: `${file.plugin}.${name}`, platform, pattern: pattern.trim().replace(/\s+/g, ' ') });
   };
   const literal = expression => {
     const match = expression.trim().match(new RegExp(`^${LITERAL}$`));
@@ -33,14 +31,7 @@ export function parseCsharp(file, text) {
   const complete = (expected, actual) => {
     if (!expected || expected !== actual) throw new Error(`${file.path}: signature layout changed (${actual}/${expected})`);
   };
-  if (file.kind === 'patches') {
-    const entries = [...code.matchAll(/\[\s*"([^"]+)"\s*\]\s*=\s*\(/g)];
-    const matches = [...code.matchAll(new RegExp(`\\[\\s*"([^"]+)"\\s*\\]\\s*=\\s*\\(\\s*signature\\s*:\\s*${LITERAL}\\s*,\\s*patch\\s*:\\s*${LITERAL}\\s*,\\s*expectedOriginal\\s*:\\s*${LITERAL}\\s*,\\s*patchOffset\\s*:\\s*(-?\\d+)\\s*\\)`, 'g'))];
-    complete(entries.length, matches.length);
-    for (const [, name, pattern, bytes, expectedOriginal, offset] of matches) {
-      add(name, file.platform, pattern, { bytes, expectedOriginal, offset: Number(offset) });
-    }
-  } else if (file.kind === 'constants') {
+  if (file.kind === 'constants') {
     for (const [, symbol, expression] of code.matchAll(/\bconst\s+string\s+(\w*(?:Windows|Linux)\w*)\s*=\s*([^;]+);/g)) {
       const platform = symbol.includes('Windows') ? 'windows' : 'linux';
       const name = symbol.replace(/Windows|Linux/g, '').replace(/Signature$/, '');
@@ -104,10 +95,6 @@ export async function fetchCsharp(source, firstText, workdir, options) {
       const entry = signatures.get(row.name);
       if (entry.patterns[row.platform]) throw new Error(`${row.name}/${row.platform}: duplicate signature`);
       entry.patterns[row.platform] = row.pattern;
-      if (row.patch) {
-        entry.patches ??= {};
-        entry.patches[row.platform] = row.patch;
-      }
     }
     await atomicWrite(join(workdir, 'upstream', source.id, file.path), text);
     files.push({ repo: source.repo, branch: source.branch, path: file.path, url, sha256: sha256(text) });
