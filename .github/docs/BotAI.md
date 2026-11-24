@@ -1,12 +1,8 @@
 # BotAI
 
-- **Last updated:** November 24, 2026 at 2:44:46 AM GMT
+- **Last updated:** November 24, 2026 at 5:45:36 PM GMT
 - Repository: https://github.com/ed0ard/CS2-BotAI
-
-## Sources
-
-- [WindowsPatchDefinitions.cs](https://github.com/ed0ard/CS2-BotAI/blob/main/WindowsPatchDefinitions.cs)
-- [LinuxPatchDefinitions.cs](https://github.com/ed0ard/CS2-BotAI/blob/main/LinuxPatchDefinitions.cs)
+- Gamedata: [https://github.com/ed0ard/CS2-BotAI/blob/main/gamedata.json](https://github.com/ed0ard/CS2-BotAI/blob/main/gamedata.json)
 
 ## Signatures
 
@@ -295,7 +291,7 @@
 
 | Status | Platform | Offset | Expected | Patch | Actual |
 |---|---|---|---|---|---|
-| ✅ | Linux | 12 | `0F 85 ? ? ? ?` | `E9 00 00 00 00 90` | `0F 85 33 02 00 00` |
+| ✅ | Linux | 12 | `0F 85` | `90 E9` | `0F 85` |
 | ✅ | Windows | 7 | `75 25` | `EB 25` | `75 25` |
 
 ### BotAI.Vision_ApproachBody_SkipSkillCheck
@@ -331,7 +327,7 @@
 
 | Status | Platform | Offset | Expected | Patch | Actual |
 |---|---|---|---|---|---|
-| ✅ | Linux | 25 | `0F 86 ? ? ? ?` | `E9 00 00 00 00 90` | `0F 86 D6 00 00 00` |
+| ✅ | Linux | 25 | `0F 86` | `90 E9` | `0F 86` |
 | ✅ | Windows | 7 | `77 ?` | `90 90` | `77 0F` |
 
 ### BotAI.Vision_AlwaysEnterApproachBody
@@ -451,7 +447,7 @@
 
 | Status | Platform | Offset | Expected | Patch | Actual |
 |---|---|---|---|---|---|
-| ✅ | Linux | 18 | `0F 84 ? ? ? ?` | `E9 00 00 00 00 90` | `0F 84 EF 00 00 00` |
+| ✅ | Linux | 18 | `0F 84` | `90 E9` | `0F 84` |
 | ✅ | Windows | 7 | `0F 85 ? ? ? ?` | `90 90 90 90 90 90` | `0F 85 8E 00 00 00` |
 
 ### BotAI.CT_Defuse_EngageAndInvestigate
