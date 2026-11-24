@@ -1,6 +1,6 @@
 # BotState
 
-- **Last updated:** November 20, 2026 at 7:12:54 AM GMT
+- **Last updated:** November 24, 2026 at 2:44:46 AM GMT
 - Repository: https://github.com/ed0ard/CS2-Smarter-Bot
 
 ## Sources
