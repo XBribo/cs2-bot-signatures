@@ -1,6 +1,6 @@
 # BotController
 
-- **Last updated:** November 24, 2026 at 5:45:36 PM GMT
+- **Last updated:** December 8, 2026 at 3:11:45 AM GMT
 - Repository: https://github.com/XBribo/CS2-Bot-Controller
 - Gamedata: [https://github.com/XBribo/CS2-Bot-Controller/blob/main/configs/addons/BotController/gamedata.json](https://github.com/XBribo/CS2-Bot-Controller/blob/main/configs/addons/BotController/gamedata.json)
 

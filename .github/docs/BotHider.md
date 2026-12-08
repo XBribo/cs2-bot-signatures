@@ -1,6 +1,6 @@
 # BotHider
 
-- **Last updated:** November 24, 2026 at 5:45:36 PM GMT
+- **Last updated:** December 8, 2026 at 3:11:45 AM GMT
 - Repository: https://github.com/XBribo/CS2-Bot-Hider
 - Gamedata: [https://github.com/XBribo/CS2-Bot-Hider/blob/main/configs/addons/BotHider/gamedata.json](https://github.com/XBribo/CS2-Bot-Hider/blob/main/configs/addons/BotHider/gamedata.json)
 
