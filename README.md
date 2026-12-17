@@ -1,7 +1,7 @@
 # CS2 Bot Signatures Tracker
 
-* **Last updated:** December 8, 2026 at 3:11:45 AM GMT
-* **Manifests:** [2136505413518053377](https://steamdb.info/depot/2347771/history/?changeid=M:2136505413518053377), [3928186611856118819](https://steamdb.info/depot/2347773/history/?changeid=M:3928186611856118819)
+* **Last updated:** December 17, 2026 at 2:48:15 AM GMT
+* **Manifests:** [8287649012558413801](https://steamdb.info/depot/2347771/history/?changeid=M:8287649012558413801), [1437290436937770657](https://steamdb.info/depot/2347773/history/?changeid=M:1437290436937770657)
 
 <table>
 <tr><th>Linux</th><th>Windows</th><th>Project</th><th></th></tr>

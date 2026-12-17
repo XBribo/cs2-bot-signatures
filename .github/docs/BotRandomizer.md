@@ -1,6 +1,6 @@
 # BotRandomizer
 
-- **Last updated:** December 8, 2026 at 3:11:45 AM GMT
+- **Last updated:** December 17, 2026 at 2:48:15 AM GMT
 - Repository: https://github.com/ed0ard/CS2-Bot-Randomizer
 
 ## Sources
